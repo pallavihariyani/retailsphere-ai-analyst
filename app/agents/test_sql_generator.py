@@ -5,52 +5,41 @@ from app.agents.sql_generator import SQLGenerator
 from app.database.validator import validate_sql
 from app.agents.sql_runner import execute_with_correction
 
-question = "Show me the top 5 products by revenue"
 
-# 1. Understand the question
-agent = RetailQueryUnderstandingAgent()
-query = agent.run(question)
+def test_text_to_sql_pipeline():
 
-# 2. Resolve business definitions
-resolver = SemanticResolver()
-semantic_result = resolver.resolve(query)
+    question = "Show me the top 5 products by revenue"
 
-# 3. Generate SQL
-generator = SQLGenerator()
-sql = generator.generate(semantic_result, question)
+    # 1. Understand the question
+    agent = RetailQueryUnderstandingAgent()
+    query = agent.run(question)
 
-print("\nGENERATED SQL:\n")
-print(sql)
+    # 2. Resolve business definitions
+    resolver = SemanticResolver()
+    semantic_result = resolver.resolve(query)
 
-# 4. Validate SQL
-validate_sql(sql)
-print("\nSQL validation successful!")
+    # 3. Generate SQL
+    generator = SQLGenerator()
+    sql = generator.generate(semantic_result, question)
 
-# 5. Execute SQL
-result = execute_with_correction(
-    question=question,
-    sql=sql,
-    max_corrections=2
-)
+    assert sql is not None
+    assert len(sql.strip()) > 0
 
-print("\nFINAL EXECUTION STATUS:", result["status"])
+    # 4. Validate SQL
+    assert validate_sql(sql) is True
 
-if result["status"] == "success":
+    # 5. Execute SQL
+    result = execute_with_correction(
+        question=question,
+        sql=sql,
+        max_corrections=2
+    )
 
-    print("\nCORRECTION ATTEMPTS:",
-          result["correction_attempts"])
+    assert result["status"] == "success"
 
     business_results = result["results"]
 
-    if business_results["status"] == "empty":
-        print("\n", business_results["message"])
-        print("Available data:",
-              business_results["available_data"])
-    else:
-        print("\nBUSINESS RESULTS:\n")
+    assert business_results["status"] in ("success", "empty")
 
-        for row in business_results["data"]:
-            print(row)
-
-else:
-    print("\nEXECUTION ERROR:", result["message"])
+    if business_results["status"] == "success":
+        assert len(business_results["data"]) > 0
