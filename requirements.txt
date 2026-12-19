@@ -1,0 +1,9 @@
+langchain
+langgraph
+langchain-ollama
+sqlalchemy
+psycopg[binary]
+python-dotenv
+pydantic
+sqlglot
+pandas
