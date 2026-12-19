@@ -7,3 +7,9 @@ python-dotenv
 pydantic
 sqlglot
 pandas
+fastapi
+uvicorn
+streamlit
+requests
+plotly
+pytest
