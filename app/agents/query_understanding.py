@@ -1,6 +1,6 @@
 
 import re
-
+import os
 from langchain_ollama import ChatOllama
 from langchain_core.prompts import ChatPromptTemplate
 
@@ -12,7 +12,8 @@ class RetailQueryUnderstandingAgent:
     def __init__(self):
 
         self.llm = ChatOllama(
-            model="qwen2.5:1.5b",
+            model=os.getenv("OLLAMA_MODEL", "qwen2.5:1.5b"),
+            base_url=os.getenv("OLLAMA_BASE_URL", "http://localhost:11434"),
             temperature=0,
             num_ctx=2048
         )
