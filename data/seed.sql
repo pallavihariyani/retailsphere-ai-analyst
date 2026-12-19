@@ -26,16 +26,16 @@ VALUES
 -- ORDERS
 INSERT INTO orders (customer_id, order_date, status)
 VALUES
-(1, CURRENT_TIMESTAMP - INTERVAL '2 days', 'completed'),
-(2, CURRENT_TIMESTAMP - INTERVAL '5 days', 'completed'),
-(3, CURRENT_TIMESTAMP - INTERVAL '10 days', 'completed'),
-(4, CURRENT_TIMESTAMP - INTERVAL '15 days', 'completed'),
-(5, CURRENT_TIMESTAMP - INTERVAL '20 days', 'completed'),
-(6, CURRENT_TIMESTAMP - INTERVAL '25 days', 'completed'),
-(1, CURRENT_TIMESTAMP - INTERVAL '35 days', 'completed'),
-(2, CURRENT_TIMESTAMP - INTERVAL '40 days', 'cancelled'),
-(3, CURRENT_TIMESTAMP - INTERVAL '3 days', 'pending'),
-(4, CURRENT_TIMESTAMP - INTERVAL '7 days', 'completed');
+('1', '2026-12-05', 'completed'),
+('2', '2026-12-02', 'completed'),
+('3', '2026-11-27', 'completed'),
+('4', '2026-11-22', 'completed'),
+('5', '2026-11-17', 'completed'),
+('6', '2026-11-12', 'completed'),
+('1', '2026-11-02', 'completed'),
+('2', '2026-10-28', 'cancelled'),
+('3', '2026-12-04', 'pending'),
+('4', '2026-11-30', 'completed');
 
 
 -- ORDER ITEMS
