@@ -70,3 +70,12 @@ def health_check():
         "status": "success",
         "message": "RetailSphere API is running"
     }
+
+@app.get("/")
+def root():
+    return {
+        "status": "success",
+        "message": "Welcome to RetailSphere AI Analyst API",
+        "docs": "/docs",
+        "health": "/health"
+    }
