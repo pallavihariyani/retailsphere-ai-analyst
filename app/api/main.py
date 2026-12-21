@@ -2,6 +2,11 @@ from fastapi import FastAPI
 from pydantic import BaseModel, Field
 from app.agents.retail_graph import build_retail_graph
 from fastapi import HTTPException
+import logging
+
+# Add this near the top of the file
+logging.basicConfig(level=logging.INFO)
+logger = logging.getLogger(__name__)
 
 # Create FastAPI application
 app = FastAPI(
@@ -41,10 +46,11 @@ def ask_question(request: QuestionRequest):
     try:
         result = agent.invoke(initial_state)
     except Exception:
+        logger.exception("Error processing user question")
         raise HTTPException(
             status_code=500,
             detail="Unable to process the question. Please try again."
-    )
+        )
 
     return {
         "status": "success",

@@ -2,6 +2,7 @@ import streamlit as st
 import plotly.express as px
 import pandas as pd
 import requests
+import os
 
 
 from app.database.executor import (
@@ -100,8 +101,13 @@ if run_analysis:
 
         with st.spinner("Analyzing your business question..."):
             try:
+                API_BASE_URL = os.getenv(
+                    "API_BASE_URL",
+                    "http://127.0.0.1:8000"
+                )
+
                 response = requests.post(
-                    "http://127.0.0.1:8000/ask",
+                    f"{API_BASE_URL}/ask",
                     json={"question": question},
                     timeout=180
                 )

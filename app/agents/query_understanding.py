@@ -2,6 +2,7 @@
 import re
 import os
 from langchain_ollama import ChatOllama
+from langchain_groq import ChatGroq
 from langchain_core.prompts import ChatPromptTemplate
 
 from app.agents.schemas import RetailQuery
@@ -11,12 +12,21 @@ class RetailQueryUnderstandingAgent:
 
     def __init__(self):
 
-        self.llm = ChatOllama(
-            model=os.getenv("OLLAMA_MODEL", "qwen2.5:1.5b"),
-            base_url=os.getenv("OLLAMA_BASE_URL", "http://localhost:11434"),
-            temperature=0,
-            num_ctx=2048
-        )
+        provider = os.getenv("LLM_PROVIDER", "ollama")
+
+        if provider == "groq":
+            self.llm = ChatGroq(
+                model=os.getenv("GROQ_MODEL", "openai/gpt-oss-120b"),
+                temperature=0,
+                api_key=os.getenv("GROQ_API_KEY")
+            )
+        else:
+            self.llm = ChatOllama(
+                model=os.getenv("OLLAMA_MODEL", "qwen2.5:1.5b"),
+                base_url=os.getenv("OLLAMA_BASE_URL", "http://localhost:11434"),
+                temperature=0,
+                num_ctx=2048
+            )
 
         self.structured_llm = self.llm.with_structured_output(
             RetailQuery,

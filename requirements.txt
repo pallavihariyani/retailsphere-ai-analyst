@@ -13,3 +13,4 @@ streamlit
 requests
 plotly
 pytest
+langchain-groq
