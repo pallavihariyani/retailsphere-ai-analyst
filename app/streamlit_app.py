@@ -5,14 +5,18 @@ PROJECT_ROOT = Path(__file__).resolve().parent.parent
 
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
-    
+
 import streamlit as st
 import plotly.express as px
 import pandas as pd
 import requests
 import os
 
+if "DATABASE_URL" in st.secrets:
+    os.environ["DATABASE_URL"] = st.secrets["DATABASE_URL"]
 
+if "API_BASE_URL" in st.secrets:
+    os.environ["API_BASE_URL"] = st.secrets["API_BASE_URL"]
     
 from app.database.executor import (
     get_dashboard_kpis,
