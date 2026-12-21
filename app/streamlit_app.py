@@ -1,3 +1,11 @@
+import sys
+from pathlib import Path
+
+PROJECT_ROOT = Path(__file__).resolve().parent.parent
+
+if str(PROJECT_ROOT) not in sys.path:
+    sys.path.insert(0, str(PROJECT_ROOT))
+    
 import streamlit as st
 import plotly.express as px
 import pandas as pd
@@ -5,6 +13,7 @@ import requests
 import os
 
 
+    
 from app.database.executor import (
     get_dashboard_kpis,
     get_monthly_revenue_trend,
