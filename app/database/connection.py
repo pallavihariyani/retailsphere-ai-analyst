@@ -7,6 +7,17 @@ load_dotenv()
 
 DATABASE_URL = os.getenv("DATABASE_URL")
 
+from sqlalchemy.engine import make_url
+
+if DATABASE_URL:
+    parsed_url = make_url(DATABASE_URL)
+
+    print("DATABASE URL CHECK")
+    print("Username:", parsed_url.username)
+    print("Host:", repr(parsed_url.host))
+    print("Database:", parsed_url.database)
+    print("Password present:", bool(parsed_url.password))
+
 if not DATABASE_URL:
     raise ValueError("DATABASE_URL is missing from .env")
 
